@@ -1,0 +1,172 @@
+.create-room {
+    min-height: 100vh;
+    padding: 2rem clamp(1rem, 4vw, 3rem);
+    background:
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(236, 72, 153, 0.18), transparent 40%),
+        #0b0b14;
+    color: #e8e8f2;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.create-room__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: 760px;
+    margin: 0 auto 2rem;
+}
+
+.create-room__back {
+    background: rgba(124, 58, 237, 0.16);
+    border-color: rgba(124, 58, 237, 0.5);
+    color: #d9c9ff;
+}
+
+.create-room__user {
+    color: #9a9ab5;
+    font-size: 0.95rem;
+}
+
+.create-room__user strong {
+    color: #e8e8f2;
+}
+
+.create-room__change {
+    margin-left: 0.4rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #b794ff;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.create-room__card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid rgba(124, 58, 237, 0.28);
+    border-radius: 1rem;
+    background: rgba(20, 18, 38, 0.75);
+    backdrop-filter: blur(8px);
+}
+
+.create-room__card h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+}
+
+.create-room__card > p {
+    margin: 0 0 1.5rem;
+    color: #9a9ab5;
+}
+
+.create-room__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.create-room__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: #c9c9e6;
+}
+
+.create-room__form input,
+.create-room__dialog-form input {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #2c2c4a;
+    border-radius: 0.6rem;
+    background: #131322;
+    color: #ededf7;
+    font: inherit;
+    outline: none;
+}
+
+.create-room__form input:focus,
+.create-room__dialog-form input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+
+.create-room__error {
+    margin: 0;
+    color: #fca5a5;
+    font-size: 0.9rem;
+}
+
+.create-room__dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    border-radius: 1rem;
+    background: #141226;
+    color: #e8e8f2;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.create-room__dialog::backdrop {
+    background: rgba(5, 5, 12, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.create-room__dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: min(380px, 90vw);
+    padding: 1.6rem;
+}
+
+.create-room__dialog-form h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.create-room__dialog-form p {
+    margin: 0;
+    color: #9a9ab5;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .create-room {
+        padding: 1.1rem 0.9rem 2rem;
+    }
+
+    .create-room__header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .create-room__back {
+        align-self: flex-start;
+    }
+
+    .create-room__user {
+        text-align: center;
+    }
+
+    .create-room__card {
+        padding: 1.25rem 1.1rem;
+    }
+
+    .create-room__form .btn--primary {
+        width: 100%;
+    }
+
+    .create-room__dialog-form {
+        width: min(340px, calc(100vw - 2rem));
+        padding: 1.25rem;
+    }
+}
