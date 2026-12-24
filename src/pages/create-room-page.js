@@ -1,8 +1,10 @@
 import "./create-room-page.css";
 import { createRoom } from "../features/rooms/create-room.js";
 import { setRoomPassword } from "../shared/room-password.js";
-
-const USERNAME_KEY = "username";
+import {
+    usernameDialogMarkup,
+    initUsernameDialog,
+} from "../components/username-dialog.js";
 
 export function createRoomPage() {
     return `
@@ -32,24 +34,22 @@ export function createRoomPage() {
                 </form>
             </main>
 
-            <dialog class="create-room__dialog" id="username-dialog">
-                <form class="create-room__dialog-form" id="username-form">
-                    <h2>What's your name?</h2>
-                    <p>This name will be shown in the room.</p>
-                    <input type="text" name="username" maxlength="30" placeholder="Your username" autocomplete="nickname" required />
-                    <p class="create-room__error" id="username-error" hidden></p>
-                    <button type="submit" class="btn btn--primary">Continue</button>
-                </form>
-            </dialog>
+            ${usernameDialogMarkup({
+                dialogId: "username-dialog",
+                formId: "username-form",
+                errorId: "username-error",
+                dialogClass: "create-room__dialog",
+                formClass: "create-room__dialog-form",
+                errorClass: "create-room__error",
+                title: "What's your name?",
+                description: "This name will be shown in the room.",
+                submitLabel: "Continue",
+            })}
         </div>
     `;
 }
 
 export function initCreateRoomPage() {
-    const dialog = document.querySelector("#username-dialog");
-    const usernameForm = document.querySelector("#username-form");
-    const usernameInput = usernameForm.querySelector('[name="username"]');
-    const usernameError = document.querySelector("#username-error");
     const usernameDisplay = document.querySelector("#create-room-username");
     const changeUsernameBtn = document.querySelector("#change-username");
 
@@ -59,46 +59,31 @@ export function initCreateRoomPage() {
     const roomError = document.querySelector("#create-room-error");
     const submitBtn = form.querySelector('button[type="submit"]');
 
-    let username = (localStorage.getItem(USERNAME_KEY) || "").trim();
-    usernameInput.value = username;
+    let username = "";
 
     function renderUsername() {
         usernameDisplay.textContent = username || "—";
     }
 
-    function openUsernameDialog() {
-        usernameError.hidden = true;
-        if (!dialog.open) dialog.showModal();
-        usernameInput.focus();
-        usernameInput.select();
-    }
-
-    dialog.addEventListener("cancel", (e) => {
-        e.preventDefault();
+    const usernameDialog = initUsernameDialog({
+        dialogId: "username-dialog",
+        formId: "username-form",
+        errorId: "username-error",
+        onSave: (value) => {
+            username = value;
+            renderUsername();
+            titleInput.focus();
+        },
     });
 
-    usernameForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const value = usernameInput.value.trim();
-        if (!value) {
-            usernameError.textContent = "Username is required.";
-            usernameError.hidden = false;
-            return;
-        }
-        username = value;
-        localStorage.setItem(USERNAME_KEY, username);
-        renderUsername();
-        usernameError.hidden = true;
-        dialog.close();
-        titleInput.focus();
-    });
+    username = usernameDialog.getUsername();
 
-    changeUsernameBtn.addEventListener("click", openUsernameDialog);
+    changeUsernameBtn.addEventListener("click", () => usernameDialog.open());
 
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!username) {
-            openUsernameDialog();
+            usernameDialog.open();
             return;
         }
 
@@ -124,5 +109,5 @@ export function initCreateRoomPage() {
     });
 
     renderUsername();
-    openUsernameDialog();
+    usernameDialog.open();
 }

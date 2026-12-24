@@ -1,36 +1,7 @@
 import "./home-page.css";
 import { loadRooms } from "../features/rooms/load-rooms.js";
-
-function escapeHtml(value) {
-    return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-}
-
-function roomCard(room) {
-    return `
-        <article class="room-card" data-status="${room.status}" data-title="${escapeHtml(room.title.toLowerCase())}">
-            <div class="room-card__thumb">
-                ${room.coverUrl ? `<img class="room-card__cover" src="${escapeHtml(room.coverUrl)}" alt="" loading="lazy" />` : ""}
-                <span class="room-card__status room-card__status--${room.status}">${room.status === "live" ? "LIVE" : "IDLE"}</span>
-                ${room.locked ? `<span class="room-card__lock" title="Password required">🔒</span>` : ""}
-                <span class="room-card__viewers">${room.members.length} in room</span>
-            </div>
-            <div class="room-card__body">
-                <h3 class="room-card__title">${escapeHtml(room.title)}</h3>
-                <p class="room-card__host">by ${escapeHtml(room.host.name)}</p>
-                <div class="room-card__meta">
-                    <span class="room-card__tag">Room</span>
-                    <span class="room-card__id">#${room.id}</span>
-                </div>
-                <button class="btn btn--join" data-join="${room.id}">Join room</button>
-            </div>
-        </article>
-    `;
-}
+import { roomCard } from "../components/room-card.js";
+import { connectPanelMarkup, initConnectPanel } from "../components/connect-panel.js";
 
 export function homePage() {
     return `
@@ -46,14 +17,7 @@ export function homePage() {
                 <a href="/create-room" data-link class="btn btn--primary">+ Create room</a>
             </header>
 
-            <section class="connect-panel">
-                <h2>Connect by room ID</h2>
-                <form class="connect-form" id="connect-form">
-                    <input type="text" name="roomId" placeholder="Room ID" maxlength="6" inputmode="numeric" required />
-                    <button type="submit" class="btn btn--primary">Connect</button>
-                </form>
-                <p class="connect-form__hint" id="connect-hint"></p>
-            </section>
+            ${connectPanelMarkup()}
 
             <section class="rooms">
                 <div class="rooms__toolbar">
@@ -116,21 +80,7 @@ export function initHomePage() {
         window.location.href = `/room?id=${btn.dataset.join}`;
     });
 
-    const connectForm = document.querySelector("#connect-form");
-    connectForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const id = form.roomId.value.trim();
-        const hint = document.querySelector("#connect-hint");
-        if (!/^\d{1,6}$/.test(id)) {
-            hint.textContent = "Room ID must be 1-6 digits.";
-            hint.className = "connect-form__hint connect-form__hint--warn";
-            return;
-        }
-        hint.textContent = `Connecting to room ${id}...`;
-        hint.className = "connect-form__hint";
-        window.location.href = `/room?id=${id}`;
-    });
+    initConnectPanel();
 
     loadRooms()
         .then((rooms) => {
