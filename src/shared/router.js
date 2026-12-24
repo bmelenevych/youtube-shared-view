@@ -6,8 +6,6 @@ const routes = {
     "/": () => homePage(),
     "/create-room": () => createRoomPage(),
     "/room": () => roomPage(),
-    "/about": () => `<h1>About</h1><p>Built with the History API.</p>`,
-    "/contact": () => `<h1>Contact</h1><p>Say hello!</p>`,
 };
 
 const initializers = {
